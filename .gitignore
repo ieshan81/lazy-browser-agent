@@ -1,0 +1,6 @@
+node_modules/
+dist/
+release/
+*.local
+icons/icon-source.png
+.chrome-test-profile/

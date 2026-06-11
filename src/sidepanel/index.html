@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAZY Browser Agent</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="neo-card raised">
+      <div class="brand">
+        <div class="logo-badge raised-sm" aria-hidden="true">⚡</div>
+        <div>
+          <h1>LAZY</h1>
+          <p>Browser Agent</p>
+          <p class="tagline"><em>Large Scale Autonomous Zero-effort Yielder</em></p>
+        </div>
+      </div>
+      <button id="settings-btn" class="icon-btn raised-sm" title="Settings" aria-label="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section id="settings-panel" class="panel neo-card inset hidden">
+      <h2 class="panel-title">Settings</h2>
+      <label>
+        Provider
+        <select id="provider" class="neo-input inset-sm">
+          <option value="ollama">Ollama — Free, local</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI (GPT)</option>
+          <option value="gemini">Google (Gemini)</option>
+        </select>
+      </label>
+      <label id="api-key-label">
+        API Key
+        <input id="api-key" class="neo-input inset-sm" type="password" placeholder="Your API key" autocomplete="off" />
+      </label>
+      <label id="base-url-label" class="hidden">
+        Ollama URL
+        <input id="base-url" class="neo-input inset-sm" type="text" placeholder="http://127.0.0.1:11434" autocomplete="off" />
+      </label>
+      <label>
+        Model
+        <input id="model" class="neo-input inset-sm" type="text" placeholder="llama3.1:8b" />
+      </label>
+      <button id="save-settings" class="primary raised-sm">Save Settings</button>
+      <p id="settings-hint" class="hint"></p>
+    </section>
+
+    <section id="status-bar" class="status neo-card inset-sm">
+      <span id="status-dot"></span>
+      <span id="status-text">Ready</span>
+    </section>
+
+    <main id="chat">
+      <div id="welcome" class="welcome neo-card inset">
+        <h2>What should I do?</h2>
+        <p>Describe a task in plain English. I'll control the browser inside your LAZY workspace tab group.</p>
+        <ul>
+          <li>Like a YouTube video</li>
+          <li>Search Google for something</li>
+          <li>Fill out a form</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="neo-card raised">
+      <textarea
+        id="task-input"
+        class="neo-input inset-sm"
+        rows="2"
+        placeholder="e.g. Like the video on this page"
+      ></textarea>
+      <div class="actions">
+        <button id="stop-btn" class="danger raised-sm hidden">Stop</button>
+        <button id="run-btn" class="primary raised-sm">Run Agent</button>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
